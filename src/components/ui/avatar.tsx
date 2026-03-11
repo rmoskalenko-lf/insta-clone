@@ -9,6 +9,7 @@ type ImageProps = React.ImgHTMLAttributes<HTMLImageElement>
 export interface AvatarProps extends ChakraAvatar.RootProps {
   name?: string
   src?: string
+  alt?: string
   srcSet?: string
   loading?: ImageProps["loading"]
   icon?: React.ReactElement
@@ -17,7 +18,7 @@ export interface AvatarProps extends ChakraAvatar.RootProps {
 
 export const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
   (props, ref) => {
-    const { name, src, srcSet, loading, icon, fallback, children, ...rest } =
+    const { name, src, srcSet, loading, icon, fallback, children, alt, ...rest } =
       props
 
     return (
@@ -25,7 +26,7 @@ export const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
         <ChakraAvatar.Fallback name={name}>
           {fallback || icon}
         </ChakraAvatar.Fallback>
-        <ChakraAvatar.Image src={src} srcSet={srcSet} loading={loading} />
+        <ChakraAvatar.Image src={src} srcSet={srcSet} loading={loading} alt={alt} />
         {children}
       </ChakraAvatar.Root>
     )
